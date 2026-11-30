@@ -50,12 +50,6 @@ require('quick_open')
 require('export_ext')
 local doc_stats = require('doc_stats')
 doc_stats.display.lines = true
-local discord_rpc = false
-if OS ~= 'bsd' then
-	discord_rpc = require('discord_rpc')
-	discord_rpc.show_connected = false
-	if UI ~= 'terminal' then discord_rpc() end
-end
 
 -- Modules (External)
 -- theme_mgr() ; require('textredux').hijack() -- @rgieseke
