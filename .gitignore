@@ -1,6 +1,3 @@
-dictionaries
-themes/base16*
+session*
 lua_lsp_server.log
-session
-session_term
 modules/discord_rpc

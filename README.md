@@ -46,4 +46,12 @@ Some additional information about the lexers...
 - GTK Blueprint: I don't intend to merge this upstream.
     It was knocked together in 10 mins when I was experimenting with GTK4 for [axeiiloader](https://github.com/M0JXD/axeiiloader), so it's very incomplete.
     I might finish it one day if I ever need to use GTK4. Maybe.
-- Markdown: Add's tagging for `$ - $` ranges as I'm using [mdbook-typst-math](https://duskmoon314.github.io/mdbook-typst-math/) for a project.
+- Markdown: Adds tagging for `$ - $` ranges as I'm using [mdbook-typst-math](https://duskmoon314.github.io/mdbook-typst-math/) for a project.
+
+## Dictionaries
+
+These are some personal dictionaries for the spellcheck module:
+
+- *user.dic*: My surname and "M0JXD" call sign.
+- *tech.dic*: Technical terms/names, e.g. "FPGA", "Lua".
+- *textadept.dic*: Terms relating to Textadept, e.g. theme names, "lexer", "statusbar".
