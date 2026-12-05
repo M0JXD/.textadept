@@ -16,23 +16,23 @@ local function get_directories(path)
 	-- Iterate through items in the directory
 	for entry in lfs.dir(path) do
 		-- Skip current (.) and parent (..) directory links
-		if entry ~= "." and entry ~= ".." then
-			local full_path = path .. "/" .. entry
+		if entry ~= '.' and entry ~= '..' then
+			local full_path = path .. '/' .. entry
 			local attr = lfs.attributes(full_path)
 			-- Filter out files, keeping only directories
-			if attr and attr.mode == "directory" then table.insert(dirs, entry) end
+			if attr and attr.mode == 'directory' then table.insert(dirs, entry) end
 		end
 	end
 	return dirs
 end
 
 local function get_module_title(file_path)
-	local file = io.open(file_path, "r")
+	local file = io.open(file_path, 'r')
 	if not file then return nil end
 
 	for line in file:lines() do
 		-- Matches --- or --! and captures everything after it
-		local doc_content = line:match("^%s*%-%-%-[!]?%s*(.*)")
+		local doc_content = line:match('^%s*%-%-%-[!]?%s*(.*)')
 		if doc_content then
 			file:close()
 			return doc_content
@@ -51,7 +51,7 @@ local function gen_ldoc_command(dir, title)
 end
 
 if not os.execute('curl -s ' .. md_filter_url .. ' > markdowndoc.lua') then
-	print("Can't fetch markdowndoc.lua, exiting...")
+	print('Can\'t fetch markdowndoc.lua, exiting...')
 	os.remove('markdowndoc.lua')
 	os.exit()
 end
@@ -67,8 +67,8 @@ for _, dir_name in ipairs(dirs) do
 		-- Remove trailing whitespace
 		local file = io.open(dir .. '/README.md')
 		local txt = file:read('*all')
-		txt = txt:gsub("^%s*(.-)%s*$", "%1") .. '\n'
-		txt = txt:gsub("^([^\n]*\n)[^\n]*\n[^\n]*\n?", "%1")
+		txt = txt:gsub('^%s*(.-)%s*$', '%1') .. '\n'
+		txt = txt:gsub('^([^\n]*\n)[^\n]*\n[^\n]*\n?', '%1')
 		file:close()
 		file = io.open(dir .. '/README.md', 'w')
 		file:write(txt)

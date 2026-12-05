@@ -58,10 +58,10 @@ elseif desktop:match('GNOME') then
 	M.terminal = 'kgx'
 	M.term_max_arg = '--maximize'
 	-- Check if Ubuntu because it still uses gnome-terminal
-	local handle = io.popen("lsb_release -si 2>/dev/null")
+	local handle = io.popen('lsb_release -si 2>/dev/null')
 	if handle then
-		local result = handle:read("*a")
-		if result:find("Ubuntu") then M.terminal = 'gnome-terminal' end
+		local result = handle:read('*a')
+		if result:find('Ubuntu') then M.terminal = 'gnome-terminal' end
 		handle:close()
 	end
 elseif desktop:match('KDE') then

@@ -92,7 +92,7 @@ end
 local function check_term()
 	-- GNOME Terminal, Tilix, Konsole, XFCE, LXDE etc. all report 'xterm-256color'
 	-- Alacritty reports 'alacritty'
-	local terminal = os.getenv("TERM")
+	local terminal = os.getenv('TERM')
 	if terminal == nil then terminal = 'WIN' end
 	if terminal == 'xterm' or terminal == 'linux' or terminal == 'cons25' or terminal == 'WIN' then
 		return false

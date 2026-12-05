@@ -46,7 +46,7 @@ local function check(buffer, type)
 	local lex = buffer:get_lexer()
 	if not (lex == 'markdown' or lex == 'latex' or lex == 'html' or lex == 'typst' or lex == 'rest' or
 		lex == 'asciidoc') then
-		ui.statusbar_text = "Can't convert " .. lex .. ' to ' .. type .. '!'
+		ui.statusbar_text = 'Can\'t convert ' .. lex .. ' to ' .. type .. '!'
 		return false
 	end
 	return true
@@ -128,7 +128,8 @@ function M.pandoc(type)
 			pandoc_str = pandoc_str .. '--pdf-engine=' .. M.pdf_engine .. ' --defaults ' ..
 				M.pdf_defaults
 		end
-		pandoc_str = pandoc_str .. ' --standalone --output="' .. out_filename .. '" "' .. filename .. '"'
+		pandoc_str =
+			pandoc_str .. ' --standalone --output="' .. out_filename .. '" "' .. filename .. '"'
 		os.remove('"' .. out_filename .. '"')
 		if os.execute(pandoc_str) then
 			os.execute(string.format('%s "%s"', M.browser, out_filename))

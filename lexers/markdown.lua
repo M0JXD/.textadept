@@ -96,7 +96,7 @@ local ref_link_label = lex:tag(lexer.REFERENCE, lexer.range('[', ']', true) * ':
 local ws = lex:get_rule('whitespace')
 local ref_link_url = lex:tag(lexer.LINK, (lexer.any - lexer.space)^1)
 local ref_link_title = lex:tag(lexer.STRING, lexer.range('"', true, false) +
-	lexer.range("'", true, false) + lexer.range('(', ')', true))
+	lexer.range('\'', true, false) + lexer.range('(', ')', true))
 lex:add_rule('link_ref', link_ref + ref_link_label * ws * ref_link_url * (ws * ref_link_title)^-1)
 
 local punct_space = lexer.punct + lexer.space

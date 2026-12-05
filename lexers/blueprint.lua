@@ -24,7 +24,7 @@ local method = (B('.') + B('->')) * lex:tag(lexer.FUNCTION_METHOD, lexer.word)
 lex:add_rule('function', (builtin_func + method + func) * #(lexer.space^0 * '('))
 
 -- Strings.
-local sq_str = lexer.range("'", true)
+local sq_str = lexer.range('\'', true)
 local dq_str = lexer.range('"', true)
 lex:add_rule('string', lex:tag(lexer.STRING, P('L')^-1 * (sq_str + dq_str)))
 
