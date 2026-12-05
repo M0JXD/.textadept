@@ -14,6 +14,7 @@ theme_mgr.theme.typ = {'catppuccin-latte', 'ayu-dark'}
 local export = require('export')
 -- export.line_numbers = false
 require('file_diff')
+-- Handy command: lua-format --config=".lua-format" -i `find . -name "*.lua"`
 local format = require('format')
 local function prettier_formatter()
 	-- Most parsers are the same as the lexer name
