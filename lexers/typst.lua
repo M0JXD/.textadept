@@ -73,6 +73,7 @@ lex:add_rule('else', lex:tag(lexer.KEYWORD, B(S']}' * ' ') * P'else'))
 
 -- If after a keyword, it's likely to be situationally in an expression
 local likely_expr_post = ws * (
+-- LuaFormatter off
 	-- Match if parenthesis/brace/bracket after, e.g. `if (...` or `else {`
 	(S'([{')
 	-- Match if identifier then operator/brace or ':', e.g. `let ident1 = ...` or `show link: underline`
@@ -82,6 +83,7 @@ local likely_expr_post = ws * (
 	-- Match if "function" is after, e.g. `set page()`
 	+ func
 )
+-- LuaFormatter on
 lex:add_rule('expr', lex:tag(lexer.KEYWORD, lex:word_match(lexer.KEYWORD) * #likely_expr_post))
 
 lex:add_rule('string',
@@ -92,7 +94,8 @@ lex:add_rule('units', lex:tag(lexer.NUMBER, lexer.number * lex:word_match('units
 -- Lex as a value if after a keyword, operator or being passed into a function.
 local likely_value_pre = ((B(P'if ') + B(P'while ') + B(P'for ') + B(P'in ')) +
 	(B(S'-–+*/=!<>{(,: ' * ' ') + B('(')))
-lex:add_rule('value', lex:tag(lexer.CONSTANT_BUILTIN, likely_value_pre * lex:word_match(lexer.CONSTANT_BUILTIN)))
+lex:add_rule('value', lex:tag(lexer.CONSTANT_BUILTIN,
+	likely_value_pre * lex:word_match(lexer.CONSTANT_BUILTIN)))
 
 -- Don't match comma delimited numbers, e.g. "4,200+"
 lex:add_rule('numeric', lex:tag(lexer.NUMBER, likely_value_pre *
