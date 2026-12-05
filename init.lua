@@ -31,9 +31,7 @@ format.commands.yaml = prettier_formatter
 format.commands.python = OS == 'windows' and 'py' or 'python' .. ' -m black -'
 format.commands.typst = 'typstyle -t 4 --wrap-text=sentence'
 local lsp = false
-if OS ~= 'bsd' then
-	lsp = require('lsp')
-end
+if OS ~= 'bsd' then lsp = require('lsp') end
 -- require('lua_repl')
 keys[(UI == 'terminal' and 'meta+O' or 'alt+O')] = require('open_file_mode')
 -- require('scratch')
@@ -66,12 +64,9 @@ lexer.detect_extensions.njk = 'html'
 lexer.detect_extensions.typ = 'typst'
 lexer.detect_extensions.typst = 'typst'
 textadept.editing.auto_pairs.text = {}
-textadept.editing.auto_pairs.markdown = {
-	['*'] = '*', ['_'] = '_', ['<'] = '>', ['('] = ')', ['['] = ']'
-}
-textadept.editing.auto_pairs.typst = {
-	['*'] = '*', ['_'] = '_', ['<'] = '>', ['('] = ')', ['['] = ']'
-}
+local markup_pairs = {['*'] = '*', ['_'] = '_', ['<'] = '>', ['('] = ')', ['['] = ']'}
+textadept.editing.auto_pairs.markdown = markup_pairs
+textadept.editing.auto_pairs.typst = markup_pairs
 events.connect(events.LEXER_LOADED, function(name)
 	local prop = 'scintillua.comment.' .. name
 	buffer.property[prop] = buffer.property[prop] .. ' ' -- extra trailing space
@@ -140,7 +135,7 @@ table.insert(menubar[_L['Edit']], 11, {
 		local i = 1
 		while i < buffer.line_count do
 			local line = buffer:get_line(i)
-			if line:match("^%s*$") then
+			if line:match('^%s*$') then
 				buffer:goto_line(i)
 				buffer:line_delete()
 			else
