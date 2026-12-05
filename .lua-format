@@ -8,3 +8,4 @@ align_parameter: false
 align_table_field: false
 chop_down_kv_table: false
 spaces_before_call: 0
+double_quote_to_single_quote: true
