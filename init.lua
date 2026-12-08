@@ -150,12 +150,17 @@ _L['Sort Lines'] = '_Sort Lines'
 table.insert(menubar[_L['Edit']], 12, {
 	_L['Sort Lines'], function()
 		local lines = {}
-		for i=1, buffer.line_count do
-			lines[i] = buffer:get_line(i)
+		local start_line = buffer.selection_empty and 1 or
+			buffer:line_from_position(buffer.selection_start)
+		local end_line = buffer.selection_empty and buffer.line_count or
+			buffer:line_from_position(buffer.selection_end)
+		for i = 1, end_line - start_line + 1 do
+			lines[i] = buffer:get_line(start_line + (i - 1))
 		end
 		table.sort(lines)
-		buffer:clear_all()
-		buffer:set_text(table.concat(lines))
+		buffer:set_target_range(buffer:position_from_line(start_line),
+			buffer:position_from_line(end_line + 1))
+		buffer:replace_target(table.concat(lines))
 	end
 })
 
