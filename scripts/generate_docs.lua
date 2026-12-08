@@ -50,10 +50,8 @@ local function gen_ldoc_command(dir, title)
 		'" --single > ' .. dir .. '/README.md'
 end
 
-if not os.execute('curl -s ' .. md_filter_url .. ' > markdowndoc.lua') then
-	print('Can\'t fetch markdowndoc.lua, exiting...')
-	os.remove('markdowndoc.lua')
-	os.exit()
+if not os.execute('curl -L -s -O ' .. md_filter_url) then
+	print('NOTE: Couldn\'t fetch latest markdowndoc.lua')
 end
 
 local dirs = get_directories('../modules')
@@ -75,5 +73,3 @@ for _, dir_name in ipairs(dirs) do
 		file:close()
 	end
 end
-
-os.remove('markdowndoc.lua')
