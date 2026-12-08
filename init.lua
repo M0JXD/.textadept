@@ -146,6 +146,19 @@ table.insert(menubar[_L['Edit']], 11, {
 	end
 })
 
+_L['Sort Lines'] = '_Sort Lines'
+table.insert(menubar[_L['Edit']], 12, {
+	_L['Sort Lines'], function()
+		local lines = {}
+		for i=1, buffer.line_count do
+			lines[i] = buffer:get_line(i)
+		end
+		table.sort(lines)
+		buffer:clear_all()
+		buffer:set_text(table.concat(lines))
+	end
+})
+
 _L['Reset Lua State'] = 'Reset L_ua State'
 local tools_menu = menubar[_L['Tools']]
 tools_menu[#tools_menu + 1] = {''}
