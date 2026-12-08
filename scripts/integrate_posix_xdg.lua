@@ -2,10 +2,11 @@
 
 --- Run integration steps for POSIX systems with XDG compliant desktops (Linux/BSD).
 -- Expects a Textadept installation under *~/Applications/textadept*
--- @usage `textadept -L ~/.textadept/scripts/integrate_xdg.lua`
+-- @usage `~/Applications/textadept/textadept -L ~/.textadept/scripts/integrate_posix_xdg.lua`
 
 local install = '$HOME/Applications/textadept'
 
+--- Install icons to *.local/share/icons*
 local function install_icon()
 	print('Installing SVG icon to XDG directory...')
 	local img_path = install .. '/core/images/textadept.svg'
@@ -14,6 +15,7 @@ local function install_icon()
 	os.execute('cp ' .. img_path .. ' ' .. sys_img_path)
 end
 
+--- Install desktop files to *.local/share/applications*
 local function install_desktops()
 	print('Installing .destkop files to XDG directory...')
 	local sys_desktop_path = '$HOME/.local/share/applications'
