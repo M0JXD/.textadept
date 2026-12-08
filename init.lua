@@ -211,6 +211,8 @@ end)
 
 -- Keybindings
 keys['f2'] = menubar['File/Rename'][2]
+keys['f3'] = menubar['Edit/Sort Lines'][2]
+keys['shift+f3'] = menubar['Edit/Delete Blank Lines'][2]
 keys['f5'] = reset
 keys['f7'] = function() buffer:set_lexer(buffer:get_lexer()) end
 if UI == 'terminal' then
