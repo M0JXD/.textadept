@@ -49,6 +49,11 @@ require('quick_open')
 require('export_ext')
 local doc_stats = require('doc_stats')
 doc_stats.display.lines = true
+if UI ~= 'terminal' and OS ~= bsd then
+	local discord_rpc = require('discord_rpc')
+	discord_rpc.show_connected = false
+	discord_rpc()
+end
 
 -- Modules (External)
 -- theme_mgr() ; require('textredux').hijack() -- @rgieseke
